@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Desk — Blogging Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <header class="masthead">
+        <p class="eyebrow">Vol. 01 — A Personal Journal</p>
+        <h1>The Desk</h1>
+        <p class="tagline">Where drafts become entries, and entries become record.</p>
+    </header>
+
+    <main>
+        <!-- GUEST STATE: shown when signed out -->
+        <section class="card auth-card" id="guest-panel">
+            <div class="tab-row" role="tablist">
+                <button class="tab active" id="tab-login" role="tab" aria-selected="true">Sign in</button>
+                <button class="tab" id="tab-register" role="tab" aria-selected="false">New here</button>
+            </div>
+
+            <form class="form-panel active" id="login-panel">
+                <label class="field">
+                    <span>Email</span>
+                    <input type="email" id="login-email" placeholder="you@desk.com" autocomplete="email">
+                </label>
+                <label class="field">
+                    <span>Password</span>
+                    <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password">
+                </label>
+                <button type="button" class="btn btn-primary" id="login-btn">
+                    <span class="btn-label">Sign in</span>
+                </button>
+            </form>
+
+            <form class="form-panel" id="register-panel">
+                <label class="field">
+                    <span>Name</span>
+                    <input type="text" id="reg-name" placeholder="Your name">
+                </label>
+                <label class="field">
+                    <span>Email</span>
+                    <input type="email" id="reg-email" placeholder="you@desk.com" autocomplete="email">
+                </label>
+                <label class="field">
+                    <span>Password</span>
+                    <input type="password" id="reg-password" placeholder="At least 6 characters" autocomplete="new-password">
+                </label>
+                <button type="button" class="btn btn-primary" id="register-btn">
+                    <span class="btn-label">Create account</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- WRITER STATE: shown when signed in -->
+        <div class="writer-bar hidden" id="writer-bar">
+            <div class="writer-id">
+                <span class="seal" id="writer-initial">?</span>
+                <div>
+                    <p class="writer-name" id="writer-name">—</p>
+                    <p class="writer-sub">at the desk</p>
+                </div>
+            </div>
+            <button class="btn btn-ghost btn-small" id="signout-btn">Sign out</button>
+        </div>
+
+        <section class="card compose-card hidden" id="compose-section">
+            <p class="card-label">Compose</p>
+            <input type="text" id="post-title" class="title-input" placeholder="Untitled entry">
+            <textarea id="post-content" class="content-input" placeholder="Begin writing…" rows="5"></textarea>
+            <div class="compose-footer">
+                <span class="hint">Entries publish under your name.</span>
+                <button class="btn btn-primary" id="create-post-btn">
+                    <span class="btn-label">Publish</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- FEED: always visible, public -->
+        <section class="feed-section">
+            <div class="feed-header">
+                <p class="card-label">The Feed</p>
+                <button class="btn btn-ghost btn-small" id="load-posts-btn">Refresh</button>
+            </div>
+            <div id="posts-list" class="posts-list">
+                <p class="empty-state">Loading entries…</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
